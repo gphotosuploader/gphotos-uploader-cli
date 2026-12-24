@@ -145,7 +145,7 @@ The CLI processes every job in your [configuration](configuration.md#jobs), one 
 1. Creates the destination [album](configuration.md#album) if it doesn't exist yet, then uploads the files to it.
 1. Deletes each local file after a successful upload, but only if [`DeleteAfterUpload`](configuration.md#deleteafterupload) is enabled.
 
-At the end of each job, it prints how many files were processed and how many failed. If one file fails, the CLI logs the error and moves on to the next one.
+At the end of each job, it prints how many files were processed and how many failed. If one file fails, the CLI logs the error and moves on to the next one. When any file failed, `push` ends with exit code 1, so scripts and cron jobs can detect it.
 
 ### Preview what will be uploaded
 

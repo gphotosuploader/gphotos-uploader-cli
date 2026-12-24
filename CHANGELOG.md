@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and this 
 
 ## Unreleased
 
+### Fixed
+
+- `push` ends with exit code 1 when files could not be uploaded. Before, the errors were only logged and the exit code was 0.
+
 ## 6.0.0
 
 ### Added
