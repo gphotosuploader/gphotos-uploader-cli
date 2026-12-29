@@ -2,6 +2,7 @@ package version
 
 import (
 	"github.com/stretchr/testify/require"
+	"strings"
 	"testing"
 )
 
@@ -29,7 +30,7 @@ func TestNormalizeModuleVersion(t *testing.T) {
 	}{
 		{"Should remove the 'v' prefix of a released version", "v6.0.1", "6.0.1"},
 		{"Should keep a pseudo-version", "v6.0.1-0.20261224101500-2ace617de3ba", "6.0.1-0.20261224101500-2ace617de3ba"},
-		{"Should return the default version for a local build", "(devel)", defaultVersionString},
+		{"Should return the default version for a build without version", "(devel)", defaultVersionString},
 		{"Should return the default version when there is no version", "", defaultVersionString},
 	}
 	for _, tc := range testCases {
@@ -37,4 +38,12 @@ func TestNormalizeModuleVersion(t *testing.T) {
 			require.Equal(t, tc.want, normalizeModuleVersion(tc.in))
 		})
 	}
+}
+
+func TestVersionFromBuildInfo(t *testing.T) {
+	got := versionFromBuildInfo()
+
+	require.NotEmpty(t, got)
+	require.NotEqual(t, "(devel)", got)
+	require.False(t, strings.HasPrefix(got, "v"), "version should not have the 'v' prefix: %s", got)
 }

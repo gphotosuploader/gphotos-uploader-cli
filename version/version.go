@@ -51,16 +51,16 @@ func init() {
 // `go install <module>@<version>` records it, so those builds can show their
 // version without ldflags.
 func versionFromBuildInfo() string {
-	bi, ok := debug.ReadBuildInfo()
-	if !ok {
-		return defaultVersionString
+	var v string
+	if bi, ok := debug.ReadBuildInfo(); ok {
+		v = bi.Main.Version
 	}
-	return normalizeModuleVersion(bi.Main.Version)
+	return normalizeModuleVersion(v)
 }
 
 // normalizeModuleVersion converts a Go module version (e.g. "v6.0.1") to the
 // format used by the released binaries (e.g. "6.0.1"). It returns the default
-// version if the toolchain didn't record a version, as in a local `go build`.
+// version if the toolchain didn't record a version, as in a build outside a git checkout.
 func normalizeModuleVersion(v string) string {
 	if v == "" || v == "(devel)" {
 		return defaultVersionString
