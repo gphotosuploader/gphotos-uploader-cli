@@ -2,9 +2,9 @@ package reset
 
 import (
 	"context"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/app"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/cli/flags"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/feedback"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/app"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/cli/flags"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/feedback"
 	"github.com/spf13/cobra"
 )
 

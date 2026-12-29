@@ -2,8 +2,8 @@ package version_test
 
 import (
 	"bytes"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/cli/version"
-	versioninfo "github.com/gphotosuploader/gphotos-uploader-cli/version"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/cli/version"
+	versioninfo "github.com/gphotosuploader/gphotos-uploader-cli/v6/version"
 	"github.com/stretchr/testify/assert"
 	"testing"
 )

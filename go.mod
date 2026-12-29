@@ -1,4 +1,4 @@
-module github.com/gphotosuploader/gphotos-uploader-cli
+module github.com/gphotosuploader/gphotos-uploader-cli/v6
 
 go 1.26.0
 

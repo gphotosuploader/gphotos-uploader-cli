@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/oauth"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/oauth"
 )
 
 // AuthenticateFromToken returns an HTTP client authenticated in Google Photos.

@@ -15,10 +15,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/app"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/cli/flags"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/config"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/mock"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/app"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/cli/flags"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/config"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/mock"
 )
 
 func TestGetOrCreateAlbum(t *testing.T) {

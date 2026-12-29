@@ -53,8 +53,10 @@ git clone https://github.com/gphotosuploader/gphotos-uploader-cli \
 Or you can use `go install` if you prefer it (the binary is placed in `$(go env GOPATH)/bin`):
 
 ```bash
-go install github.com/gphotosuploader/gphotos-uploader-cli@latest
+go install github.com/gphotosuploader/gphotos-uploader-cli/v6@latest
 ```
+
+> The `/v6` is required. Without it, Go installs version 1.2.0 from 2020, which doesn't work with Google Photos anymore.
 
 ## Configure
 

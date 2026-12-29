@@ -23,6 +23,7 @@ Pushing a `v*` tag runs the [Create Release](.github/workflows/create-release.ym
    - In `CHANGELOG.md`, rename `## Unreleased` to `## X.Y.Z` and add a new, empty `## Unreleased` above it.
    - Check that every user-facing change since the last release has an entry. `git log --oneline vPREVIOUS..main` lists them.
    - For a major release, add the migration steps to [UPGRADING.md](UPGRADING.md).
+   - For a major release, change the major version in the module path, e.g. from `/v6` to `/v7`. Go only installs a `vX.Y.Z` tag if the module path ends with `/vX`. Replace it in `go.mod`, in the imports of the `.go` files, in `Makefile`, in `.goreleaser.yml` and in the `go install` command of [docs/getting-started.md](docs/getting-started.md).
 
 3. **Merge the PR**, and wait for the checks on `main` to pass.
 

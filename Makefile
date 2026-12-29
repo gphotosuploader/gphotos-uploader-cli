@@ -1,5 +1,5 @@
 # Use linker flags to provide version/build settings to the target
-CONFIGURATION_PACKAGE := github.com/gphotosuploader/gphotos-uploader-cli/version
+CONFIGURATION_PACKAGE := github.com/gphotosuploader/gphotos-uploader-cli/v6/version
 
 # This VERSION could be set calling `make VERSION=0.2.0`
 VERSION ?= $(shell git describe --tags --always --dirty)

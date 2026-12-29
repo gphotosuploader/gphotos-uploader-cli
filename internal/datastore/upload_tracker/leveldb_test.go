@@ -1,7 +1,7 @@
 package upload_tracker_test
 
 import (
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/datastore/upload_tracker"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/datastore/upload_tracker"
 	"os"
 	"testing"
 )

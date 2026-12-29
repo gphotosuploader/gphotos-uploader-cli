@@ -7,7 +7,7 @@ import (
 
 	"github.com/facebookgo/symwalk"
 
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/log"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/log"
 )
 
 // ScanFolder return the list of Items{} to be uploaded. It scans the folder and skip

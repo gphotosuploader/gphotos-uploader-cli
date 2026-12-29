@@ -1,7 +1,7 @@
 package cli_test
 
 import (
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/cli"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/cli"
 	"github.com/stretchr/testify/assert"
 	"io"
 	"testing"
