@@ -6,9 +6,9 @@ import (
 	"github.com/mgutz/ansi"
 	"github.com/spf13/cobra"
 
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/app"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/cli/flags"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/log"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/app"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/cli/flags"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/log"
 )
 
 // InitCmd holds the required data for the init cmd

@@ -3,7 +3,7 @@ package filetracker
 import (
 	"os"
 
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/log"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/log"
 )
 
 // FileTracker allows tracking already uploaded files in a repository.

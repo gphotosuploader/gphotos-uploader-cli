@@ -2,10 +2,10 @@ package main
 
 import (
 	"fmt"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/feedback"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/feedback"
 	"os"
 
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/cli"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/cli"
 )
 
 func main() {

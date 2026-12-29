@@ -3,17 +3,17 @@ package app
 import (
 	"context"
 	"fmt"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/datastore/filetracker"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/datastore/filetracker"
 	"net/http"
 	"path/filepath"
 
 	"github.com/spf13/afero"
 	"golang.org/x/oauth2"
 
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/config"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/datastore/tokenmanager"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/datastore/upload_tracker"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/log"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/config"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/datastore/tokenmanager"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/datastore/upload_tracker"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/log"
 )
 
 const (

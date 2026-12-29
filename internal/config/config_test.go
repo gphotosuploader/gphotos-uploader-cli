@@ -1,13 +1,13 @@
 package config_test
 
 import (
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/log"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/log"
 	"path/filepath"
 	"testing"
 
 	"github.com/spf13/afero"
 
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/config"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/config"
 )
 
 func TestCreate(t *testing.T) {

@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/filter"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/mock"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/upload"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/filter"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/mock"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/upload"
 )
 
 func TestWalker_GetAllFiles(t *testing.T) {

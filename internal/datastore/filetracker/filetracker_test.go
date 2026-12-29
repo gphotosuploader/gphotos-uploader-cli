@@ -2,7 +2,7 @@ package filetracker_test
 
 import (
 	"errors"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/datastore/filetracker"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/datastore/filetracker"
 	"testing"
 )
 

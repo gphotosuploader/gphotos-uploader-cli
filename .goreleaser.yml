@@ -12,7 +12,7 @@ builds:
       - linux
     goarch:
       - amd64
-    ldflags: -s -w -X=github.com/gphotosuploader/gphotos-uploader-cli/version.versionString={{ .Version }}
+    ldflags: -s -w -X=github.com/gphotosuploader/gphotos-uploader-cli/v6/version.versionString={{ .Version }}
 checksum:
   name_template: "checksums.txt"
 release:

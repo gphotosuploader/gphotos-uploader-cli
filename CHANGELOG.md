@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and this 
 
 ## Unreleased
 
+### Fixed
+
+- `go install` installs the current version. The module path now ends with the major version, so the command is `go install github.com/gphotosuploader/gphotos-uploader-cli/v6@latest`. Before, Go ignored every release after 1.2.0 and installed that one. ([#593][i593])
+- A binary installed with `go install` shows its version in `gphotos-uploader-cli version`, instead of `0.0.0-git`.
+
+[i593]: https://github.com/gphotosuploader/gphotos-uploader-cli/issues/593
+
 ## 6.0.0
 
 ### Added

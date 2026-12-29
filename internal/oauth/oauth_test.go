@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"golang.org/x/oauth2"
 
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/oauth"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/oauth"
 )
 
 func validConfig() *oauth.Config {

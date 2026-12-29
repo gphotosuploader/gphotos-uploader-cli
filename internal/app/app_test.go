@@ -17,10 +17,10 @@ import (
 	"github.com/stretchr/testify/require"
 	"golang.org/x/oauth2"
 
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/app"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/config"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/mock"
-	"github.com/gphotosuploader/gphotos-uploader-cli/internal/oauth"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/app"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/config"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/mock"
+	"github.com/gphotosuploader/gphotos-uploader-cli/v6/internal/oauth"
 )
 
 const testAccount = "user@example.com"
