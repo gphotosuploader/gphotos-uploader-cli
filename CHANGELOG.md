@@ -6,8 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and this 
 
 ## Unreleased
 
+## 6.0.1
+
 ### Fixed
 
+- Files that Google Photos rejects without returning an error are no longer marked as uploaded. They are retried on the next `push`. ([#588](https://github.com/gphotosuploader/gphotos-uploader-cli/pull/588))
 - `go install` installs the current version. The module path now ends with the major version, so the command is `go install github.com/gphotosuploader/gphotos-uploader-cli/v6@latest`. Before, Go ignored every release after 1.2.0 and installed that one. ([#593][i593])
 - A binary installed with `go install` shows its version in `gphotos-uploader-cli version`, instead of `0.0.0-git`.
 
