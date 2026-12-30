@@ -54,14 +54,20 @@ func (cmd *PushCmd) Run(cobraCmd *cobra.Command, args []string) error {
 		return err
 	}
 
+	// From here on, errors are not caused by a wrong usage of the command.
+	cobraCmd.SilenceUsage = true
+
 	return cmd.push(ctx, cli, photosService)
 }
 
 // push uploads the files of every configured job using the provided Google Photos client.
+// It continues when a file fails, and returns an error at the end if any file was not uploaded.
 func (cmd *PushCmd) push(ctx context.Context, cli *app.App, photosService *gphotos.Client) error {
 	if cmd.DryRunMode {
 		cli.Logger.Info("[DRY-RUN] Running in dry run mode. No file will be uploaded.")
 	}
+
+	var failedItems int
 
 	// launch all folder upload jobs
 	for _, config := range cli.Config.Jobs {
@@ -149,6 +155,11 @@ func (cmd *PushCmd) push(ctx context.Context, cli *app.App, photosService *gphot
 		bar.Finish()
 
 		cli.Logger.Donef("%d processed files: %d successfully, %d with errors", totalItems, uploadedItems, totalItems-uploadedItems)
+		failedItems += totalItems - uploadedItems
+	}
+
+	if failedItems > 0 {
+		return errors.Errorf("%d file(s) could not be uploaded", failedItems)
 	}
 	return nil
 }

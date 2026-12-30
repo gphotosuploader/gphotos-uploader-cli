@@ -114,7 +114,7 @@ func TestPushCmd_push(t *testing.T) {
 		env := newPushEnv(t, config.FolderUploadJob{Album: "name:Holidays"}, "a.jpg")
 		env.albums.createErr = errors.New("create failed")
 
-		require.NoError(t, env.run(false))
+		assert.ErrorContains(t, env.run(false), "1 file(s) could not be uploaded")
 
 		assert.Empty(t, env.media.createdFiles())
 		assert.Empty(t, env.tracker.uploadedPaths())
@@ -154,7 +154,7 @@ func TestPushCmd_push(t *testing.T) {
 			return nil
 		}
 
-		require.NoError(t, env.run(false))
+		assert.ErrorContains(t, env.run(false), "1 file(s) could not be uploaded")
 
 		assert.Equal(t, env.paths("good.jpg"), env.tracker.uploadedPaths())
 		assert.FileExists(t, bad, "failed uploads must not be deleted")
@@ -167,7 +167,7 @@ func TestPushCmd_push(t *testing.T) {
 		rejected := env.path("rejected.jpg")
 		env.media.missing = map[string]bool{rejected: true}
 
-		require.NoError(t, env.run(false))
+		assert.ErrorContains(t, env.run(false), "1 file(s) could not be uploaded")
 
 		assert.Equal(t, env.paths("good.jpg"), env.tracker.uploadedPaths())
 		assert.FileExists(t, rejected, "rejected uploads must not be deleted")
@@ -221,6 +221,24 @@ func TestPushCmd_push(t *testing.T) {
 		require.NoError(t, env.run(false))
 
 		assert.ElementsMatch(t, []string{env.path("a.jpg"), filepath.Join(other, "c.jpg")}, env.media.createdFiles())
+	})
+
+	t.Run("Should process the next jobs and fail when a job has errors", func(t *testing.T) {
+		env := newPushEnv(t, config.FolderUploadJob{}, "bad.jpg")
+		bad := env.path("bad.jpg")
+		env.uploader.err = func(path string) error {
+			if path == bad {
+				return errors.New("upload failed")
+			}
+			return nil
+		}
+		other := t.TempDir()
+		writeFiles(t, other, "c.jpg")
+		env.cli.Config.Jobs = append(env.cli.Config.Jobs, config.FolderUploadJob{SourceFolder: other})
+
+		assert.ErrorContains(t, env.run(false), "1 file(s) could not be uploaded")
+
+		assert.Equal(t, []string{filepath.Join(other, "c.jpg")}, env.media.createdFiles())
 	})
 }
 
